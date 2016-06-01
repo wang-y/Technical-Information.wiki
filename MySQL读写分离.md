@@ -43,6 +43,7 @@
 ***
 	CHANGE MASTER TO
 	MASTER_HOST='172.16.232.129',	#MASTER服务器IP
+        MASTER_PORT=3306,    #MASTER服务器端口
 	MASTER_USER='reply_user',	#MASTER服务器开放的用户
 	MASTER_PASSWORD='root',	#MASTER服务器开放的用户密码
 	MASTER_LOG_FILE='master-bin.000003',  #MASTER服务器产生的日志
