@@ -75,3 +75,11 @@
 2. 删除从库中自动创建的表A；
 3. 在从库中创建表A，引擎选择MyISAM；
 
+
+***
+## 附.已有数据库配置主从同步的准备工作
+ 1. 在在MASTER中执行 > FLUSH TABLES WITH READ LOCK;  #锁定数据库表，全选设置为只读；
+ 2. 执行cmd命令或者shell命令 >mysqldump -uuser -ppassword --databases db1 [db2 db3 ...] -->parth/mysql.sql;  #备份指定数据库；
+ 3.在从库中创建数据库，进入数据库后，执行导入MASTER备份 > source path/mysql.sql;  #在从库中导入主库数据；
+ 4.配置主从同步，启动slave；
+ 5.在MASTER中执行 > UNLOCK TABLES;  #解除数据库表锁定，恢复读写权限  
