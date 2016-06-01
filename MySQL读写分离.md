@@ -9,7 +9,7 @@
 	server-id=129	#唯一标示位，通常是设置服务器IP的末尾号
 	log-bin=master-bin	#SLAVE会基于此LOG-BIN来做REPLICATION
 	log-bin-index=master-bin.index #指定索引文件，此文件指示当前使用了哪个日志文件
-	binlog-do-db=springjpa	#只记录指定库的更新到BINLOG
+	binlog-do-db=springjpa	#只记录指定库的更新到BINLOG，多库以逗号分隔，或者追加binlog-do-db；
 
 &#160;&#160;&#160;&#160;在Master MySQL上创建一个用户‘repl’，并允许其他Slave服务器可以通过远程访问Master，通过该用户读取二进制日志，实现数据同步。
 ***
@@ -33,7 +33,7 @@
 ***
 
 	server_id   = 75	#唯一标示位，通常是设置服务器IP的末尾号
-	replicate-do-db=springjpa	#只替换指定数据库
+	replicate-do-db=springjpa	#只替换指定数据库，多库以逗号分隔，或追加replicate-do-db，顺序**必须**与MASTER中的binlog-do-db严格对应；
 	relay-log=slave-relay-bin	#服务器I/O线程将主服务器的二进制日志读取过来记录到从服务器本地文件
 	relay-log-index=slave-relay-bin.index	#本地文件的索引，此文件指示当前使用了哪个日志文件
 
