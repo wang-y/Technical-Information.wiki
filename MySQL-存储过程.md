@@ -69,7 +69,7 @@ CREATE PROCEDURE test(OUT $cards LONGTEXT)
 				THEN
 					#更新feeFlag为3
 					UPDATE core_bd_card_info SET feeFlag=3 WHERE cardCode=$cardCode;
-					SET $cardCodes=concat($cardCodes,',_',$cardCode);
+					SET $cardCodes=CONCAT($cardCodes,',_',$cardCode);
 				#如果当前日期大于服务停止日期
 				ELSEIF $nowDate>$endDate
 				THEN
@@ -77,7 +77,7 @@ CREATE PROCEDURE test(OUT $cards LONGTEXT)
 					UPDATE core_bd_card_info SET feeFlag=4 WHERE cardCode=$cardCode;
 					UPDATE core_qryaccount_card_relation SET feeFlag = 1 WHERE cardCode=$cardCode;
 					UPDATE core_pushclient_card_relation SET feeFlag = 1 WHERE cardCode=$cardCode;
-					SET $cardCodes=concat($cardCodes,',$',$cardCode);
+					SET $cardCodes=CONCAT($cardCodes,',$',$cardCode);
 				END IF;
 			#卡状态为2
 			ELSEIF $status=3
@@ -89,7 +89,7 @@ CREATE PROCEDURE test(OUT $cards LONGTEXT)
 					UPDATE core_bd_card_info SET feeFlag=4 WHERE cardCode=$cardCode;
 					UPDATE core_qryaccount_card_relation SET feeFlag = 1 WHERE cardCode=$cardCode;
 					UPDATE core_pushclient_card_relation SET feeFlag = 1 WHERE cardCode=$cardCode;
-					SET $cardCodes=concat($cardCodes,',$',$cardCode);
+					SET $cardCodes=CONCAT($cardCodes,',$',$cardCode);
 				END IF;
 			END IF; #结束判断
 			#读取下一行游标数据
