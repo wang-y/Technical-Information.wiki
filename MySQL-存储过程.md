@@ -1,8 +1,8 @@
 ````sql
 ##创建存储过程##
-DROP PROCEDURE IF EXISTS p_modify_card;
+DROP PROCEDURE IF EXISTS test;
 DELIMITER //
-CREATE PROCEDURE p_modify_card(OUT $cards LONGTEXT)
+CREATE PROCEDURE test(OUT $cards LONGTEXT)
 	#子句中存在修改语句
 	MODIFIES SQL DATA
 	BEGIN
