@@ -34,7 +34,7 @@ CREATE PROCEDURE test(OUT $cards LONGTEXT)
 		DECLARE flag INT DEFAULT 0;
 		
 		#标记是否出错
-		DECLARE t_error int default 0;
+		DECLARE t_error INT DEFAULT 0;
 
 		#声明游标cursor_name(cursor_name是个多行结果集) 
 		DECLARE cursor_name CURSOR FOR SELECT cardCode,applyDate,handoutDate,activeDate,dueDate,stopDate,feeFlag FROM core_bd_card_info WHERE feeFlag IN(2,3);
