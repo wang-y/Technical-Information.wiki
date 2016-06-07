@@ -52,9 +52,10 @@ CREATE PROCEDURE test(OUT $cards LONGTEXT)
 		FETCH cursor_name INTO $cardCode,$applyDate,$handoutDate,$activeDate,$dueDate,$stopDate,$status;
 		
 		SET $cardCodes='@@@';
-		
+
+		#开启事务	
 		START TRANSACTION;
-		set autocommit = 0; 
+		 
 		#开始循环，判断是否游标已经到达了最后作为循环条件
 		WHILE flag <> 1 DO
 			#格式化日期
